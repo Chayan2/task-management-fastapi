@@ -1,0 +1,21 @@
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+
+
+alembic --version
+
+
+//Initialize Alembic
+alembic init alembic
+
+        PS C:\Users\Asus\Desktop\Task Managment FastAPI> alembic init alembic
+        >> 
+        Creating directory C:\Users\Asus\Desktop\Task Managment FastAPI\alembic\versions ...  done
+        Generating C:\Users\Asus\Desktop\Task Managment FastAPI\alembic.ini ...  done
+        Generating C:\Users\Asus\Desktop\Task Managment FastAPI\alembic\env.py ...  done
+        Generating C:\Users\Asus\Desktop\Task Managment FastAPI\alembic\README ...  done
+        Generating C:\Users\Asus\Desktop\Task Managment FastAPI\alembic\script.py.mako ...  done
+        Please edit configuration/connection/logging settings in 'C:\\Users\\Asus\\Desktop\\Task Managment FastAPI\\alembic.ini' before proceeding.
+        PS C:\Users\Asus\Desktop\Task Managment FastAPI> 
+

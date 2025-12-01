@@ -1,0 +1,10 @@
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+SQLAlchemy==1.4.51
+psycopg[binary]
+alembic==1.10.2
+pydantic>=2.0.0
+python-jose==3.3.0
+requests==2.31.0
+redis==4.5.5
+celery==5.3.0
