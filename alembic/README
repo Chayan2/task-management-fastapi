@@ -1,1 +1,102 @@
-Generic single-database configuration.
+Task Management System — FastAPI (Async)
+
+A fully asynchronous Task Management API built using FastAPI, PostgreSQL, SQLAlchemy Async ORM, and Alembic for migrations.
+
+This service allows users to Create, Read, Update, Delete tasks with validation, pagination, and a health-check endpoint.
+
+
+
+Features:
+* Async FastAPI APIs
+* PostgreSQL + SQLAlchemy async engine
+* Alembic database migrations
+* UUID primary key
+* Status enum validation (pending, in-progress, completed)
+* Pagination support
+* Auto timestamps for created_at and updated_at
+* Health check endpoint
+* Validation with Pydantic
+
+Tech Stack:
+* FastAPI
+* PostgreSQL
+* SQLAlchemy (Async)
+* Alembic
+* Pydantic
+
+
+Project Structure:
+task_app/
+├─ alembic/
+├─ alembic.ini
+├─ app/
+│  ├─ main.py
+│  ├─ database.py
+│  ├─ models.py
+│  ├─ schemas.py
+│  ├─ crud.py
+│  ├─ routers/tasks.py
+├─ requirements.txt
+├─ README.txt
+
+
+Database Table: tasks
+
+* id : UUID (Primary Key)
+* title : String (Required)
+* description : String (Optional)
+* status : Enum (pending | in-progress | completed)
+* created_at : Timestamp (Default: now)
+* updated_at : Timestamp (Auto-update)
+
+
+
+API Endpoints:
+
+POST /tasks
+Create a new task (title, description, status)
+
+GET /tasks?skip=0&limit=10
+Get tasks with pagination (default limit = 10)
+
+PUT /tasks/{task_id}
+Update task title or status by ID
+
+DELETE /tasks/{task_id}
+Delete task by ID
+
+GET /health
+Check database connection
+
+
+
+Health Check Response:
+{"status": "healthy"}
+
+
+
+How to Run:
+
+1. Create a virtual environment
+   python -m venv venv
+
+2. Activate environment
+   Windows: venv\Scripts\activate
+   Mac/Linux: source venv/bin/activate
+
+3. Install dependencies
+   pip install -r requirements.txt
+
+4. Configure PostgreSQL connection URL in alembic.ini and database.py
+   postgresql+asyncpg://postgres:password@localhost:5432/taskdb
+
+5. Run DB migrations
+   alembic upgrade head
+
+6. Start FastAPI server
+   uvicorn app.main:app --reload
+
+
+Documentation:
+Swagger Documentation:
+[http://localhost:8000/docs](http://localhost:8000/docs)
